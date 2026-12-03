@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-paper text-ink font-body antialiased; }
+:focus-visible { outline: 2px solid #D94A1E; outline-offset: 2px; }
+
+@layer components {
+  .input { @apply w-full rounded-lg border border-ink/15 bg-white px-3 py-2 text-sm placeholder:text-ink/40 focus:border-brand; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark; }
+  .btn-ghost { @apply btn border border-ink/15 bg-white hover:bg-ink/5; }
+  .card { @apply rounded-xl bg-white ring-1 ring-ink/10; }
+  .label { @apply mb-1 block text-sm font-medium; }
+}
+
+/* Ticket de commande : bords perforés, signature visuelle de l'app */
+.ticket { position: relative; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px rgb(18 32 27 / .1); }
+.ticket::before, .ticket::after {
+  content: ""; position: absolute; top: 74px; width: 16px; height: 16px; border-radius: 50%;
+  background: #F4F3F1; box-shadow: inset 0 0 0 1px rgb(18 32 27 / .1);
+}
+.ticket::before { left: -8px; }
+.ticket::after { right: -8px; }
+.ticket-cut { border-top: 2px dashed rgb(18 32 27 / .15); margin: 0 14px; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
