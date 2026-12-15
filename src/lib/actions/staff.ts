@@ -54,7 +54,7 @@ export async function creerProduit(_: State, f: FormData): Promise<State> {
   if (!nom || !(prix > 0)) return { error: "Nom et prix obligatoires." };
   await prisma.produit.create({
     data: {
-      nom, prix, categorie: str(f, "categorie") || "Divers", description: str(f, "description") || null,
+      nom, prix, categorie: str(f, "nouvelleCategorie") || str(f, "categorie") || "Divers", description: str(f, "description") || null,
       stock: { create: { quantite: Math.max(0, num(f, "quantite") || 0), seuilAlerte: Math.max(0, num(f, "seuil") || 10) } },
     },
   });

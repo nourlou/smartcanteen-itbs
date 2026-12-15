@@ -6,6 +6,9 @@ import { PageHeader } from "@/components/ui";
 
 export default async function ProduitsStaff() {
   const produits = await prisma.produit.findMany({ include: { stock: true }, orderBy: [{ categorie: "asc" }, { nom: "asc" }] });
+  const categories = [
+  ...new Set(["Boissons", "Viennoiseries", "Sandwichs", "Snacks", ...produits.map((p) => p.categorie)]),
+].sort((a, b) => a.localeCompare(b, "fr"));
   return (
     <>
       <PageHeader title="Produits & stock" sub="Disponible, presque épuisé ou indisponible : l'état est calculé depuis le stock et le seuil d'alerte." />
@@ -37,8 +40,16 @@ export default async function ProduitsStaff() {
         <h2 className="mb-4 font-display text-lg font-bold">Ajouter un produit</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <div><label className="label" htmlFor="n">Nom</label><input id="n" name="nom" required className="input" /></div>
-          <div><label className="label" htmlFor="c">Catégorie</label><input id="c" name="categorie" placeholder="Boissons, Snacks…" className="input" /></div>
-          <div><label className="label" htmlFor="p">Prix (DT)</label><input id="p" name="prix" type="number" step="0.05" min={0} required className="input" /></div>
+<div>
+  <label className="label" htmlFor="c">Catégorie</label>
+  <select id="c" name="categorie" className="input">
+    {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+  </select>
+</div>
+<div>
+  <label className="label" htmlFor="nc">Ou nouvelle catégorie (facultatif)</label>
+  <input id="nc" name="nouvelleCategorie" placeholder="Ex : Desserts" className="input" />
+</div>          <div><label className="label" htmlFor="p">Prix (DT)</label><input id="p" name="prix" type="number" step="0.05" min={0} required className="input" /></div>
           <div><label className="label" htmlFor="q">Quantité en stock</label><input id="q" name="quantite" type="number" min={0} defaultValue={20} className="input" /></div>
           <div><label className="label" htmlFor="s">Seuil d'alerte</label><input id="s" name="seuil" type="number" min={0} defaultValue={10} className="input" /></div>
           <div><label className="label" htmlFor="d">Description</label><input id="d" name="description" className="input" /></div>
