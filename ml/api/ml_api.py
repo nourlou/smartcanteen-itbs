@@ -14,7 +14,15 @@ REC = joblib.load(HERE / "models" / "recommender.joblib")
 SEG = joblib.load(HERE / "models" / "segmenter.joblib")
 
 app = FastAPI(title="SmartCanteen ITBS - ML", version="1.0")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000"], allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "https://smartcanteen-itbs.vercel.app"
+    ],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 class SegmentIn(BaseModel):
