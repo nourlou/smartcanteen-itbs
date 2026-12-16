@@ -1,4 +1,4 @@
-import { PrismaClient, type Role } from "@prisma/client";
+import { PrismaClient, type Role, type Produit } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
@@ -37,7 +37,7 @@ async function main() {
   for (const [p, n] of [["Aymen", "Jlassi"], ["Ines", "Mejri"], ["Omar", "Hamdi"], ["Salma", "Dridi"], ["Firas", "Zouari"]])
     etudiants.push(await mk(p, n, `${p.toLowerCase()}@itbs.tn`, "ETUDIANT"));
 
-  const produits = [];
+  const produits: Produit[] = [];
   for (const [nom, categorie, prix, q] of PRODUITS) {
     produits.push(
       await prisma.produit.create({
