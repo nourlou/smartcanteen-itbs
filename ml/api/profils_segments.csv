@@ -1,0 +1,5 @@
+segment,effectif,part_%,recence_jours,commandes,depense_DT,panier_moyen,solde_DT,action_marketing
+Clients actifs récents,897,11.2,23.0,12.9,193.9,12.7,45.5,Consolider l'habitude : offre « 5 commandes = réduction » et points doublés aux heures creuses.
+Clients peu actifs,2751,34.4,206.2,4.7,49.6,10.5,61.7,Gros solde peu utilisé : recommandations personnalisées et offre « produit offert » pour relancer les achats.
+Clients à fortes dépenses,2721,34.0,200.3,37.4,712.5,17.8,46.0,"Programme VIP : bonus de fidélité, accès anticipé aux nouveautés, remerciement personnalisé."
+Clients à recharger,1631,20.4,197.9,6.8,80.8,11.3,6.4,Solde faible : rappel de recharge avant la pause et bonus de recharge dès un petit montant.

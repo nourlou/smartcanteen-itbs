@@ -1,0 +1,4 @@
+Entraîné avec scikit-learn 1.6.1. Installer la même version si possible :  pip install scikit-learn==1.6.1
+
+pip install -r requirements.txt
+uvicorn ml_api:app --port 8000

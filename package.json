@@ -10,7 +10,8 @@
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "ml": "cd ml/api && uvicorn ml_api:app --port 8000"
   },
   "prisma": { "seed": "tsx prisma/seed.ts" },
   "dependencies": {
