@@ -50,6 +50,20 @@ src/components/           UI partagée (OrderTicket, MenuClient, Shell…)
 - **Quantités à préparer** : moyenne journalière des ventes sur 14 jours + 10 %.
 - **Suivi en direct** : rafraîchissement automatique (5 s côté personnel, 10 s côté client).
 
+  ## Comptes de démonstration
+
+Pour tester SmartCanteen ITBS, les comptes suivants sont prévus :
+
+| Rôle | Email |
+|---|---|
+| Administrateur | `admin@itbs.tn` |
+| Étudiant | `etudiant@itbs.tn` |
+| Enseignant | `enseignant@itbs.tn` |
+
+**Mot de passe de démonstration :** `Password123!`
+
+
+
 ## À brancher pour la production
 
 - Passerelle de paiement en ligne (Flouci, Konnect, Paymee…) dans `rechargerSolde` (`src/lib/actions/client.ts`).
